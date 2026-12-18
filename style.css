@@ -218,6 +218,28 @@ h2 {
 .work-options button:hover { background: var(--white); }
 .work-options button[aria-pressed="true"] { background: var(--brown-soft); color: white; }
 .work-options button:focus-visible { outline: 2px solid var(--brown-dark); }
+.work-options.color-options {
+  display: flex;
+  gap: 16px;
+  padding: 5px;
+  border: none;
+  background: transparent;
+}
+.color-options button[aria-pressed] {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--brown);
+  border-radius: 50%;
+  padding: 0;
+  background: var(--swatch);
+  color: var(--brown-dark);
+  font-size: 21px;
+}
+.swatch-white { --swatch: #fff; }
+.swatch-gold { --swatch: linear-gradient(125deg, #c18b25, #ffe593 45%, #cb922b); }
+.color-options button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--brown); }
+.color-options button[aria-pressed="true"]::after { content: "✓"; }
+.color-options button:focus-visible { outline-offset: 7px; }
 .work-options + .button { width: min(100%, 228px); }
 .work-image.slider .slider-dot { display: block; }
 .slider-dot.active { background: var(--brown-dark, #3d281e); transform: scale(1.2); }

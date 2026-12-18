@@ -72,18 +72,16 @@ document.querySelectorAll('.work-options').forEach(group => {
   const info = group.closest('.work-info');
   const buttons = group.querySelectorAll('button');
   const original = document.getElementById(buttons[0].getAttribute('aria-controls')).cloneNode(true);
-  const number = info.querySelector('.work-number');
   const title = info.querySelector('h3');
   const description = title.nextElementSibling;
   const mood = info.querySelector('.mood');
-  const initial = [number, title, description, mood].map(el => el.textContent);
+  const initial = { title: title.textContent, description: description.textContent, mood: mood.textContent };
 
   buttons.forEach(button => button.addEventListener('click', () => {
     const data = button.dataset;
-    number.textContent = data.number || initial[0];
-    title.textContent = data.title || initial[1];
-    description.textContent = data.description || initial[2];
-    mood.textContent = data.mood || initial[3];
+    title.textContent = data.title || initial.title;
+    description.textContent = data.description || initial.description;
+    mood.textContent = data.mood || initial.mood;
     const gallery = original.cloneNode(true);
     const img = gallery.querySelector('img');
     img.src = data.images.split(',')[0];
