@@ -21,6 +21,7 @@ body {
 a { color: inherit; text-decoration: none; }
 
 .site-header {
+  padding-bottom: 16px;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -47,18 +48,44 @@ a { color: inherit; text-decoration: none; }
 }
 .nav {
   display: flex;
-  justify-content: center;
-  gap: clamp(16px, 5vw, 70px);
-  min-height: 62px;
-  padding: 0 20px 18px;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  margin-inline: auto;
+  border: 1px solid rgba(255,250,244,.32);
+  border-radius: 999px;
+  background: rgba(255,250,244,.08);
 }
 .nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: clamp(16px, 3vw, 42px);
+  text-align: center;
+  line-height: 1.35;
   color: #fffaf4;
   font-size: 14px;
   font-weight: 600;
-  transition: opacity .2s, transform .2s;
+  transition: background-color .2s;
 }
-.nav a:hover { opacity: .7; transform: translateY(-1px); }
+.nav a:first-child { border-radius: 999px 0 0 999px; }
+.nav a:last-child { border-radius: 0 999px 999px 0; }
+.nav a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 45%;
+  background: rgba(255,250,244,.42);
+  pointer-events: none;
+}
+.nav a:hover, .nav a:focus-visible { background: rgba(255,250,244,.13); }
+.nav a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: -3px;
+}
+/* Keep navigation destinations visible beneath the sticky header. */
+:is(#works, #about, #contact) { scroll-margin-top: 144px; }
 
 .hero {
   min-height: 580px;
@@ -354,8 +381,10 @@ footer {
 @media (max-width: 760px) {
   .brand-row { min-height: 90px; }
   .brand { font-size: 36px; }
-  .nav { gap: 13px; justify-content: space-between; }
-  .nav a { font-size: 11px; }
+  .nav a {
+    font-size: clamp(11px, 3.35vw, 14px);
+    padding-inline: clamp(6px, calc(8vw - 19px), 24px);
+  }
   .hero { min-height: 500px; padding: 70px 22px; }
   h1 { letter-spacing: -2px; }
   .section { padding: 70px 17px; }
