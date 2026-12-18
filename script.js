@@ -6,7 +6,7 @@ document.querySelectorAll('.nav a, .button[href^="#"]').forEach(link => {
 });
 
 // ==== Слайдер картинок в карточках товара ====
-document.querySelectorAll('.work-image.slider').forEach(slider => {
+function initSlider(slider) {
   const raw = slider.getAttribute('data-images') || '';
   const images = raw.split(',').map(s => s.trim()).filter(Boolean);
   if (images.length < 2) return; // если фото одно - слайдер не нужен
@@ -60,6 +60,31 @@ document.querySelectorAll('.work-image.slider').forEach(slider => {
     const diff = touchEndX - touchStartX;
     if (Math.abs(diff) > 40) {
       if (diff < 0) goTo(current + 1); else goTo(current - 1);
+    }
+  });
+}
+
+document.querySelectorAll('.work-image.slider').forEach(initSlider);
+
+const options = document.querySelectorAll('.pumpkin-options button');
+const original = document.getElementById('pumpkin-orange')?.cloneNode(true);
+options.forEach(option => {
+  option.addEventListener('click', () => {
+    // A fresh copy has no controls or touch listeners from the previous variant.
+    const gallery = original.cloneNode(true);
+    const images = option.dataset.images.split(',');
+    const img = gallery.querySelector('img');
+    img.src = images[0];
+    if (images.length > 1) {
+      img.alt = 'Кашпо «Осеннее золото». ' + option.textContent;
+      gallery.classList.add('slider');
+      gallery.dataset.images = option.dataset.images;
+      initSlider(gallery);
+    }
+    options.forEach(button => button.setAttribute('aria-pressed', button === option));
+    document.getElementById(gallery.id).replaceWith(gallery);
+    if (gallery.getBoundingClientRect().bottom < gallery.offsetHeight / 2 + 70) {
+      gallery.scrollIntoView({ block: 'center' });
     }
   });
 });

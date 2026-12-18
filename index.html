@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=10-options">
 </head>
 <body>
   <header class="site-header">
@@ -177,7 +177,7 @@
         </article>
 
         <article class="work-card">
-          <div id="pumpkin-orange" class="work-image slider" data-images="images/pumpkin-orange.png,images/pump1.jpg,images/pump2.jpg,images/pump3.jpg">
+          <div id="pumpkin-orange" class="work-image">
             <img src="images/pumpkin-orange.png" alt="Декоративная тыква «Осеннее золото»" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
@@ -186,6 +186,10 @@
             <h3>Тыква декоративная-кашпо из бетона «Осеннее золото»</h3>
             <p>Декоративная тыква оранжевого цвета, украшенная нежными персиковыми сухоцветами, живыми цветами — яркий акцент для праздничного хэллоуинского или осеннего декора.</p>
             <p class="mood">Такая деталь мгновенно добавляет интерьеру тёплого осеннего настроения и уюта, напоминая о сборе урожая и первых прохладных вечерах.</p>
+            <div class="pumpkin-options" role="group" aria-label="Вариант кашпо">
+              <button type="button" aria-pressed="true" aria-controls="pumpkin-orange" data-images="images/pumpkin-orange.png">Осеннее золото</button>
+              <button type="button" aria-pressed="false" aria-controls="pumpkin-orange" data-images="images/pump1.jpg,images/pump2.jpg,images/pump3.jpg">Вариант с подсолнухами</button>
+            </div>
             <a class="button" href="#contact">Связаться со мной</a>
             <p class="price">Цена: от 1 500 ₽ (в зависимости от наполнения)</p>
           </div>
@@ -295,6 +299,6 @@
     <p>© 2026 Natelier · Авторские изделия ручной работы</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=10-options"></script>
 </body>
 </html>

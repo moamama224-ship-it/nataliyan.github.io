@@ -195,6 +195,30 @@ h2 {
   cursor: pointer;
   transition: background .2s ease, transform .2s ease;
 }
+.pumpkin-options {
+  display: grid;
+  width: min(100%, 228px);
+  margin-top: 12px;
+  padding: 4px;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  background: var(--cream);
+}
+.pumpkin-options button {
+  border: 0;
+  border-radius: 20px;
+  padding: 9px 6px;
+  min-height: 38px;
+  background: transparent;
+  color: var(--brown-dark);
+  font: 700 13px/1.45 "Comfortaa", sans-serif;
+  cursor: pointer;
+}
+.pumpkin-options button:hover { background: var(--white); }
+.pumpkin-options button[aria-pressed="true"] { background: var(--brown-soft); color: white; }
+.pumpkin-options button:focus-visible { outline: 2px solid var(--brown-dark); }
+.pumpkin-options + .button { width: min(100%, 228px); }
 #pumpkin-orange .slider-dot { display: block; }
 .slider-dot.active { background: var(--brown-dark, #3d281e); transform: scale(1.2); }
 @media (max-width: 640px) {
