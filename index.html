@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=nav-pill">
+  <link rel="stylesheet" href="style.css?v=catalog-views">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -48,7 +48,24 @@
     <section id="works" class="section">
       <div class="section-heading">
         <p class="eyebrow">Коллекция</p>
-        <h2>Мои работы</h2>
+        <div class="catalog-heading">
+          <h2>Мои работы</h2>
+          <div class="view-switch" role="group" aria-label="Вид каталога" hidden>
+            <button type="button" aria-pressed="true" aria-label="По одной работе в ряд" title="По одной работе в ряд">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="4"/>
+              </svg>
+            </button>
+            <button type="button" aria-pressed="false" aria-label="Сетка работ" title="Сетка работ">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="2"/>
+                <rect x="14" y="3" width="7" height="7" rx="2"/>
+                <rect x="3" y="14" width="7" height="7" rx="2"/>
+                <rect x="14" y="14" width="7" height="7" rx="2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="works">
@@ -722,6 +739,9 @@
     <p>© 2026 Natelier · Авторские изделия ручной работы</p>
   </footer>
 
-  <script src="script.js?v=shell-prices"></script>
+  <dialog class="work-detail" aria-label="Просмотр работы">
+    <button type="button" class="back-to-grid" autofocus>← К сетке</button>
+  </dialog>
+  <script src="script.js?v=catalog-views"></script>
 </body>
 </html>
