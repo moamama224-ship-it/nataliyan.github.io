@@ -9,9 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=stable-gallery">
+  <link rel="stylesheet" href="style.css?v=winter41">
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="catalog-white" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0 0.03125 0.0625 0.09375 0.125 0.15625 0.1875 0.21875 0.25 0.28125 0.3125 0.34375 0.375 0.40625 0.4375 0.46875 0.5 0.53125 0.5625 0.59375 0.625 0.65625 0.6875 0.71875 0.75 0.78125 0.8125 0.84375 0.875 0.90625 0.9375 1 1"/>
+          <feFuncG type="table" tableValues="0 0.03125 0.0625 0.09375 0.125 0.15625 0.1875 0.21875 0.25 0.28125 0.3125 0.34375 0.375 0.40625 0.4375 0.46875 0.5 0.53125 0.5625 0.59375 0.625 0.65625 0.6875 0.71875 0.75 0.78125 0.8125 0.84375 0.875 0.90625 0.9375 1 1"/>
+          <feFuncB type="table" tableValues="0 0.03125 0.0625 0.09375 0.125 0.15625 0.1875 0.21875 0.25 0.28125 0.3125 0.34375 0.375 0.40625 0.4375 0.46875 0.5 0.53125 0.5625 0.59375 0.625 0.65625 0.6875 0.71875 0.75 0.78125 0.8125 0.84375 0.875 0.90625 0.9375 1 1"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
   <header class="site-header">
     <div class="brand-row">
       <a class="brand" href="#works" aria-label="Natelier — главная">Natelier</a>
@@ -229,7 +240,7 @@
         </article>
 
         <article class="work-card">
-          <div class="work-image">
+          <div class="work-image slider" data-images="images/shark.jpg,images/shark-room-warm.jpg,images/shark-room-light.jpg">
             <img src="images/shark.jpg" alt="Декоративная фигура акулы из картона" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
@@ -476,6 +487,189 @@
             <p class="price">Цена: уточняется</p>
           </div>
         </article>
+
+        <article class="work-card winter-work" id="work-30">
+          <div id="gallery-30" class="work-image slider" data-images="images/gold-drop-01.png,images/gold-drop-02.png,images/gold-drop-03.png,images/gold-drop-04.png">
+            <img loading="lazy" decoding="async" src="images/gold-drop-01.png" alt="Зеркало «Золотая капля»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">30</p>
+            <h3>Зеркало «Золотая капля»</h3>
+            <p>Золотистые шары разного размера собираются в широкую округлую раму и сходятся в одной точке наверху. У каждого шарика своя фактура, на выступах мерцают крошечные блики. Внутренний край повторяет очертания шаров и оставляет в середине вытянутую каплю зеркального стекла.</p>
+            <p class="mood">В прихожей или над консолью это зеркало ловит свет из окна и рассыпает его по золотистому ободку.</p>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-31">
+          <div id="gallery-31" class="work-image slider" data-images="images/woodland-fir-01.png,images/woodland-fir-02.png">
+            <img loading="lazy" decoding="async" src="images/woodland-fir-01.png" alt="Декоративная ёлочка «Лесной гостинец»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">31</p>
+            <h3>Декоративная ёлочка «Лесной гостинец»</h3>
+            <p>Узкая ёлочка с чуть склонённой макушкой стоит на круглом основании, обвитом светлым шнуром. Из-под пушистых лап выглядывают длинные шишки, а между ними поблёскивают красные и золотистые шары.</p>
+            <p class="mood">Ей найдётся место и на подоконнике, и на праздничном столе рядом с тарелкой мандаринов.</p>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-32">
+          <div id="gallery-32" class="work-image slider" data-images="images/twig-fir-01.png,images/twig-fir-02.png,images/twig-fir-03.png,images/twig-fir-04.png">
+            <img loading="lazy" decoding="async" src="images/twig-fir-01.png" alt="Декоративная ёлочка «Пряный декабрь»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">32</p>
+            <h3>Декоративная ёлочка «Пряный декабрь»</h3>
+            <p>Тонкие ветки образуют высокий ажурный силуэт. Между ними натянуты нити с маленькими огоньками, на изгибах устроились шишки и серебристые шары. У основания можно разглядеть орехи, палочки корицы и зелёные островки мха.</p>
+            <p class="mood">Сквозь просветы видна каждая подвеска, и с разных сторон открываются новые детали зимней композиции.</p>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-33">
+          <div id="gallery-33" class="work-image slider" data-images="images/bark-hooks-01.png,images/bark-hooks-02.png,images/bark-hooks-03.png">
+            <img loading="lazy" decoding="async" src="images/bark-hooks-01.png" alt="Настенная вешалка «Лесная тропа»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">33</p>
+            <h3>Настенная вешалка «Лесная тропа»</h3>
+            <p>Поперёк светлой доски тянется рельефная полоса коры с глубокими трещинками и крошечными пятнами зелени. Четыре тёмных крючка загибаются кверху. На обороте видно крепление для стены.</p>
+            <p class="mood">В прихожей здесь можно оставить шарф, связку ключей или любимую шляпу.</p>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-34">
+          <div id="gallery-34" class="work-image slider" data-images="images/stone-frame-01.png,images/stone-frame-02.png,images/stone-frame-03.png">
+            <img loading="lazy" decoding="async" src="images/stone-frame-01.png" alt="Зеркало «Скалы у воды»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">34</p>
+            <h3>Зеркало «Скалы у воды»</h3>
+            <p>Светлая рама с неровными краями напоминает каменную породу. На широких выступах оттенки песка сменяются серыми и коричневыми прожилками, а внутренний контур мягко огибает прямоугольное зеркало.</p>
+            <p class="mood">Рядом с гладким стеклом особенно хорошо видны складки и углубления рамы.</p>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-35">
+          <div id="gallery-35" class="work-image slider" data-images="images/molten-gold-01.png,images/molten-gold-02.png,images/molten-gold-03.png">
+            <img loading="lazy" decoding="async" src="images/molten-gold-01.png" alt="Зеркало «Текучее золото»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">35</p>
+            <h3>Зеркало «Текучее золото»</h3>
+            <p>Широкая золотистая рама плавно изгибается по всему периметру. По углам она округляется, а вдоль сторон то сужается, то снова набирает объём. На мелком рельефе рядом с яркими бликами проступают тёплые тени.</p>
+            <p class="mood">Днём в раме отражается свет из окна, а вечером её изгибы подчёркивает свет настольной лампы.</p>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-36">
+          <div id="gallery-36" class="work-image slider" data-images="images/silver-orbit-01.png,images/silver-orbit-02.png">
+            <img loading="lazy" decoding="async" src="images/silver-orbit-01.png" alt="Зеркало «Серебряная орбита»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">36</p>
+            <h3>Зеркало «Серебряная орбита»</h3>
+            <p>По краю зеркала с плавной выемкой собрались серебристые шары. Каждый покрыт множеством маленьких зеркальных квадратиков. Крупные сферы чередуются с совсем небольшими, оставляя основную часть стекла открытой.</p>
+            <p class="mood">Стоит сделать шаг в сторону, и на гранях вспыхивает новая россыпь светлых точек.</p>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-37">
+          <div id="gallery-37" class="work-image slider" data-images="images/branch-globe-01.png,images/branch-globe-02.png">
+            <img loading="lazy" decoding="async" src="images/branch-globe-01.png" alt="Светильник «Светящийся клубок»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">37</p>
+            <h3>Светильник «Светящийся клубок»</h3>
+            <p>На тёмном круглом основании поднимается изогнутая стойка, похожая на ветку. С её верхушки на коротком проводе свисает прозрачный шар. Внутри него переплетаются тонкие световые нити.</p>
+            <p class="mood">Вечером они складываются в сияющий клубок, хорошо заметный на фоне тёмной стойки.</p>
+            <div class="work-options" role="group" aria-label="Варианты изделия">
+              <button type="button" aria-pressed="true" aria-controls="gallery-37" data-images="images/branch-globe-01.png,images/branch-globe-02.png" data-title="Светильник «Светящийся клубок»">Светящийся клубок</button>
+              <button type="button" aria-pressed="false" aria-controls="gallery-37" data-images="images/branch-filament-01.png" data-title="Светильник «Золотые нити»" data-description="На выступе высокой тёмной ветки подвешена лампочка с плавно сужающейся колбой. Сквозь прозрачное стекло видны прямые золотистые нити, а внизу расходятся кольца рельефного основания." data-mood="Простой силуэт лампочки оставляет на виду и тонкий изгиб ветки, и узор у её подножия.">Золотые нити</button>
+            </div>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-38">
+          <div id="gallery-38" class="work-image slider" data-images="images/charcoal-crocus-01.png,images/charcoal-crocus-02.png,images/charcoal-crocus-03.png">
+            <img loading="lazy" decoding="async" src="images/charcoal-crocus-01.png" alt="Ваза для одного цветка «Уголёк»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">38</p>
+            <h3>Ваза для одного цветка «Уголёк»</h3>
+            <p>В тёмном округлом основании с фактурой обугленного дерева видны красные прожилки. Сквозь круглое окошко можно рассмотреть нижнюю часть прозрачной трубочки, в которой стоит нежный фиолетовый цветок.</p>
+            <p class="mood">Над тяжёлым на вид основанием тонкий стебель кажется особенно хрупким.</p>
+            <div class="work-options" role="group" aria-label="Варианты изделия">
+              <button type="button" aria-pressed="true" aria-controls="gallery-38" data-images="images/charcoal-crocus-01.png,images/charcoal-crocus-02.png,images/charcoal-crocus-03.png" data-title="Ваза для одного цветка «Уголёк»">Уголёк</button>
+              <button type="button" aria-pressed="false" aria-controls="gallery-38" data-images="images/silver-crocus-01.png,images/silver-crocus-02.png" data-title="Ваза для одного цветка «Иней»" data-description="От центрального отверстия к краям серебристого основания разбегаются глубокие бороздки. Над ними поднимается узкая прозрачная трубочка, сквозь которую виден зелёный стебель цветка." data-mood="Прохладный блеск рельефа напоминает первый иней, а сиреневые лепестки — начало весны.">Иней</button>
+            </div>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-39">
+          <div id="gallery-39" class="work-image slider" data-images="images/pink-topiary-01.png,images/pink-topiary-02.png,images/pink-topiary-03.png">
+            <img loading="lazy" decoding="async" src="images/pink-topiary-01.png" alt="Декоративное деревце «Розовое облако»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">39</p>
+            <h3>Декоративное деревце «Розовое облако»</h3>
+            <p>На тонком изогнутом стволике держится округлая крона из мелких цветков. В ней соседствуют пудровые, персиковые и сиреневые оттенки, по краям выглядывают зелёные листья. Стволик опирается на округлое светлое основание с шероховатой поверхностью.</p>
+            <p class="mood">Кажется, будто цветочное облако едва касается земли.</p>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-40">
+          <div id="gallery-40" class="work-image slider" data-images="images/sakura-light-01.png,images/sakura-light-02.png,images/sakura-light-03.png">
+            <img loading="lazy" decoding="async" src="images/sakura-light-01.png" alt="Декоративное дерево с подсветкой «Сакура»">
+          </div>
+          <div class="work-info">
+            <p class="work-number">40</p>
+            <h3>Декоративное дерево с подсветкой «Сакура»</h3>
+            <p>Несколько тонких тёмных стволов переплетаются и расходятся веточками, густо усыпанными розовыми цветами. Внизу виден небольшой тёмный горшок со светлой засыпкой. Между лепестками спрятаны тёплые огоньки.</p>
+            <p class="mood">Днём взгляд притягивают розовые ветви, а в сумерках сквозь цветы проступает мягкое сияние.</p>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
+
+        <article class="work-card winter-work" id="work-41">
+          <div id="gallery-41" class="work-image slider" data-images="images/book-school-01.png,images/book-school-02.png">
+            <img loading="lazy" decoding="async" src="images/book-school-01.png" alt="Книга с цветочной композицией">
+          </div>
+          <div class="work-info">
+            <p class="work-number">41</p>
+            <h3>Книга</h3>
+            <p>Декоративная композиция в виде раскрытой книги. На одной из страниц разместился букет, а под ним видны изгибы листов и край обложки. В каждом оформлении цветы по-своему сочетаются с разворотом книги.</p>
+            <p class="mood">На письменном столе или полке такая книга напоминает о тихих минутах за чтением и о цветах, которые мы когда-то бережно прятали между страницами.</p>
+            <div class="work-options book-options" role="group" aria-label="Оформление книги">
+              <button type="button" aria-label="Оформление книги 1" aria-pressed="true" aria-controls="gallery-41" data-images="images/book-school-01.png,images/book-school-02.png">1</button>
+              <button type="button" aria-label="Оформление книги 2" aria-pressed="false" aria-controls="gallery-41" data-images="images/book-poem-01.png,images/book-poem-02.png,images/book-poem-03.png">2</button>
+              <button type="button" aria-label="Оформление книги 3" aria-pressed="false" aria-controls="gallery-41" data-images="images/book-blank-01.png">3</button>
+              <button type="button" aria-label="Оформление книги 4" aria-pressed="false" aria-controls="gallery-41" data-images="images/book-lilac-01.png">4</button>
+              <button type="button" aria-label="Оформление книги 5" aria-pressed="false" aria-controls="gallery-41" data-images="images/book-hydrangea-01.png">5</button>
+            </div>
+            <a class="button" href="#contact">Связаться со мной</a>
+            <p class="price">Цена: уточняется</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -521,6 +715,6 @@
     <p>© 2026 Natelier · Авторские изделия ручной работы</p>
   </footer>
 
-  <script src="script.js?v=stable-gallery"></script>
+  <script src="script.js?v=winter41"></script>
 </body>
 </html>

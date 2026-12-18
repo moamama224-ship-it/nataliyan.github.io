@@ -150,6 +150,8 @@ h2 {
   object-fit: contain;
   padding: 16px;
 }
+/* Match the lightest backdrop tones to the white gallery canvas. */
+.winter-work .work-image img { filter: url(#catalog-white); }
 .work-image.slider img {
   padding: 12px 12px 62px;
 }
@@ -274,6 +276,8 @@ h2 {
 .work-number { margin: 0 0 10px; color: #b69a84; font-weight: 700; }
 .work-info h3 { margin: 0 0 18px; color: var(--brown-dark); font-size: 28px; }
 .work-info p { color: var(--muted); font-size: 15px; }
+.work-options.book-options { grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 999px; }
+.book-options button { min-width: 0; padding: 0; font-size: 15px; border-radius: 999px; }
 .work-info .mood { font-style: italic; }
 .work-info .button { margin-top: 12px; }
 .work-info .price {
