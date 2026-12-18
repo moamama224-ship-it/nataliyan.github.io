@@ -195,6 +195,7 @@ h2 {
   cursor: pointer;
   transition: background .2s ease, transform .2s ease;
 }
+#pumpkin-orange .slider-dot { display: block; }
 .slider-dot.active { background: var(--brown-dark, #3d281e); transform: scale(1.2); }
 @media (max-width: 640px) {
   .slider-arrow { width: 36px; height: 36px; font-size: 14px; }
