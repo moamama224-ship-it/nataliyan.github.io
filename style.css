@@ -242,6 +242,8 @@ h2 {
   font-size: 21px;
 }
 .swatch-white { --swatch: #fff; }
+.swatch-black { --swatch: #111; }
+.color-options button.swatch-black[aria-pressed] { color: #fff; }
 .swatch-gold { --swatch: linear-gradient(125deg, #c18b25, #ffe593 45%, #cb922b); }
 .color-options button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--brown); }
 .color-options button[aria-pressed="true"]::after { content: "✓"; }
