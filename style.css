@@ -195,7 +195,7 @@ h2 {
   cursor: pointer;
   transition: background .2s ease, transform .2s ease;
 }
-.pumpkin-options {
+.work-options {
   display: grid;
   width: min(100%, 228px);
   margin-top: 12px;
@@ -205,7 +205,7 @@ h2 {
   border-radius: 23px;
   background: var(--cream);
 }
-.pumpkin-options button {
+.work-options button {
   border: 0;
   border-radius: 20px;
   padding: 9px 6px;
@@ -215,10 +215,10 @@ h2 {
   font: 700 13px/1.45 "Comfortaa", sans-serif;
   cursor: pointer;
 }
-.pumpkin-options button:hover { background: var(--white); }
-.pumpkin-options button[aria-pressed="true"] { background: var(--brown-soft); color: white; }
-.pumpkin-options button:focus-visible { outline: 2px solid var(--brown-dark); }
-.pumpkin-options + .button { width: min(100%, 228px); }
+.work-options button:hover { background: var(--white); }
+.work-options button[aria-pressed="true"] { background: var(--brown-soft); color: white; }
+.work-options button:focus-visible { outline: 2px solid var(--brown-dark); }
+.work-options + .button { width: min(100%, 228px); }
 .work-image.slider .slider-dot { display: block; }
 .slider-dot.active { background: var(--brown-dark, #3d281e); transform: scale(1.2); }
 @media (max-width: 640px) {
@@ -301,6 +301,11 @@ footer {
   font-size: 12px;
 }
 
+/* Перенос длинных названий в узких карточках коллекции. */
+.work-card[id] .work-info { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .work-card[id] .work-info h3 { font-size: 23px; }
+}
 @media (max-width: 760px) {
   .brand-row { min-height: 90px; }
   .brand { font-size: 36px; }
