@@ -317,29 +317,39 @@ h2 {
   color: #9a9a9a;
 }
 
-.about { max-width: 1000px; }
+.about { max-width: 1150px; }
 .about-box {
   display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 35px;
-  padding: 50px;
-  border-radius: 28px;
-  background: #eee1d3;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(32px, 4vw, 60px);
+  background: linear-gradient(120deg, #eddfcf, #fcf7ef);
+  border: 1px solid var(--line);
+  border-radius: 32px;
 }
-.about-initial {
-  width: 100px;
-  height: 100px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--brown);
-  color: #fff;
-  font-size: 42px;
-  font-weight: 700;
+.about-copy { color: #594438; font-size: 16px; line-height: 1.8; }
+.about-copy .eyebrow { display: flex; align-items: center; gap: 14px; }
+.about-copy .eyebrow::after { content: ""; height: 1px; width: 52px; background: #b99170; }
+.about-copy h2 { font-size: clamp(32px, 3.5vw, 46px); letter-spacing: -.045em; text-wrap: balance; }
+.about-copy p:not(.eyebrow) { margin: 18px 0 0; text-wrap: pretty; }
+.about-copy .signature {
+  border-top: 1px solid #dbc6b1;
+  padding-top: 18px;
+  color: var(--brown);
+  font-weight: 600;
 }
-.about-box h3 { margin-top: 0; color: var(--brown-dark); font-size: 29px; }
-.about-box p { color: var(--muted); }
-.signature { font-weight: 600; color: var(--brown) !important; }
+.about-photo { grid-area: 1 / 1; margin: 0; text-align: center; }
+.about-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 50% 50% 18px 18px / 38% 38% 18px 18px;
+  outline: 1px solid #bf9c7d;
+  outline-offset: 6px;
+}
+.about-photo figcaption { margin-top: 20px; font-size: 14px; color: var(--brown-soft); }
 
 .contact-box {
   padding: 55px;
@@ -391,7 +401,10 @@ footer {
   .work-card { grid-template-columns: minmax(0, 1fr); }
   .work-image { min-height: 0; height: clamp(320px, 116vw, 580px); }
   .work-info { padding: 35px 28px 40px; }
-  .about-box { grid-template-columns: 1fr; padding: 30px; }
+  .about-box { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 28px clamp(18px, 5vw, 32px); }
+  .about-copy { font-size: 15px; line-height: 1.72; overflow-wrap: anywhere; }
+  .about-copy h2 { font-size: clamp(28px, 7vw, 34px); }
+  .about-photo { grid-area: auto; width: min(94%, 320px); justify-self: center; }
   .contacts { grid-template-columns: 1fr; }
   .contact-box { padding: 32px 24px; }
 }
