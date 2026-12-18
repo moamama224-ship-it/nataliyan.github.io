@@ -77,6 +77,22 @@ document.querySelectorAll('.work-options').forEach(group => {
   const mood = info.querySelector('.mood');
   const initial = { title: title.textContent, description: description.textContent, mood: mood.textContent };
 
+  // Invisible copies share the same grid cells and reflow with the active text.
+  if (group.querySelector('[data-title]')) {
+    info.classList.add('has-variants');
+    for (const [field, element] of Object.entries({ title, description, mood })) {
+      element.dataset.field = field;
+      const alternatives = new Set(Array.from(buttons, b => b.dataset[field] || initial[field]));
+      for (const text of alternatives) {
+        const copy = element.cloneNode(false);
+        copy.classList.add('size-copy');
+        copy.setAttribute('aria-hidden', 'true');
+        copy.textContent = text;
+        info.appendChild(copy);
+      }
+    }
+  }
+
   buttons.forEach(button => button.addEventListener('click', () => {
     const data = button.dataset;
     title.textContent = data.title || initial.title;
