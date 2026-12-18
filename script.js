@@ -6,6 +6,8 @@ document.querySelectorAll('.nav a, .button[href^="#"]').forEach(link => {
 });
 
 // ==== Слайдер картинок в карточках товара ====
+// Для всех товаров с несколькими фото используем этот слайдер с кликабельными
+// точками внизу и выделением текущего кадра. Для одного фото точки не нужны.
 function initSlider(slider) {
   const raw = slider.getAttribute('data-images') || '';
   const images = raw.split(',').map(s => s.trim()).filter(Boolean);
@@ -68,15 +70,25 @@ document.querySelectorAll('.work-image.slider').forEach(initSlider);
 
 const options = document.querySelectorAll('.pumpkin-options button');
 const original = document.getElementById('pumpkin-orange')?.cloneNode(true);
+const pumpkinInfo = document.querySelector('.pumpkin-options').closest('.work-info');
+const title = pumpkinInfo.querySelector('h3');
+const description = title.nextElementSibling;
+const mood = pumpkinInfo.querySelector('.mood');
+const initialText = { title: title.textContent, description: description.textContent, mood: mood.textContent };
+
 options.forEach(option => {
   option.addEventListener('click', () => {
+    title.textContent = option.dataset.title || initialText.title;
+    description.textContent = option.dataset.description || initialText.description;
+    mood.textContent = option.dataset.mood || initialText.mood;
+
     // A fresh copy has no controls or touch listeners from the previous variant.
     const gallery = original.cloneNode(true);
     const images = option.dataset.images.split(',');
     const img = gallery.querySelector('img');
     img.src = images[0];
     if (images.length > 1) {
-      img.alt = 'Кашпо «Осеннее золото». ' + option.textContent;
+      img.alt = title.textContent;
       gallery.classList.add('slider');
       gallery.dataset.images = option.dataset.images;
       initSlider(gallery);
