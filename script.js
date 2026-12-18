@@ -53,16 +53,13 @@ function initSlider(slider) {
   slider.appendChild(dots);
 
   // Свайп на телефоне
-  let touchStartX = null;
+  let touchStartX = 0;
   slider.addEventListener('touchstart', (e) => {
-    touchStartX = e.touches?.length > 1 ? null : e.changedTouches[0].screenX;
-  }, { passive: true });
-  slider.addEventListener('touchcancel', () => { touchStartX = null; });
+    touchStartX = e.changedTouches[0].screenX;
+  });
   slider.addEventListener('touchend', (e) => {
-    if (touchStartX === null) return;
     const touchEndX = e.changedTouches[0].screenX;
     const diff = touchEndX - touchStartX;
-    touchStartX = null;
     if (Math.abs(diff) > 40) {
       if (diff < 0) goTo(current + 1); else goTo(current - 1);
     }
@@ -113,96 +110,10 @@ document.querySelectorAll('.work-options').forEach(group => {
     initSlider(gallery);
     buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
     document.getElementById(gallery.id).replaceWith(gallery);
-    const detail = gallery.closest('dialog');
-    if (detail) {
-      detail.scrollTo({ top: 0, behavior: 'instant' });
-    } else if (gallery.getBoundingClientRect().bottom < gallery.offsetHeight / 2 + 70) {
+    if (gallery.getBoundingClientRect().bottom < gallery.offsetHeight / 2 + 70) {
       gallery.scrollIntoView({ block: 'center' });
     }
   }));
 });
 
 document.querySelectorAll('.work-image.slider').forEach(initSlider);
-
-// Полная карточка в диалоге остаётся тем же элементом со всеми обработчиками.
-function enableCatalogViews() {
-  const section = document.getElementById('works');
-  const list = section.querySelector('.works');
-  const dialog = document.querySelector('.work-detail');
-  if (!dialog?.showModal) return;
-  const controls = section.querySelector('.view-switch');
-  const [single, grid] = controls.querySelectorAll('button');
-  const previews = document.createElement('div');
-  previews.className = 'work-previews';
-  list.after(previews);
-  const items = Array.from(list.children, card => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'work-preview';
-    button.setAttribute('aria-haspopup', 'dialog');
-    const image = new Image();
-    image.loading = 'lazy';
-    image.alt = '';
-    button.append(image);
-    const fields = ['number', 'name', 'price'].map(key => {
-      const field = document.createElement('span');
-      field.className = 'preview-' + key;
-      button.append(field);
-      return field;
-    });
-    function update() {
-      const gallery = card.querySelector('.work-image');
-      image.src = gallery.dataset.images?.split(',')[0] || gallery.querySelector('img').src;
-      ['.work-number', 'h3', '.price'].forEach((selector, i) => {
-        fields[i].textContent = card.querySelector(selector).textContent;
-      });
-    }
-    button.addEventListener('click', () => {
-      const previousTop = button.getBoundingClientRect().top;
-      const previousWidth = innerWidth;
-      const marker = document.createComment('work');
-      card.replaceWith(marker);
-      dialog.append(card);
-      dialog.returnValue = '';
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      dialog.addEventListener('close', () => {
-        marker.replaceWith(card);
-        update();
-        if (dialog.returnValue === 'contact') return;
-        button.focus({ preventScroll: true });
-        const bounds = button.getBoundingClientRect();
-        if (innerWidth === previousWidth) {
-          window.scrollBy({ top: bounds.top - previousTop, behavior: 'instant' });
-        } else {
-          button.scrollIntoView({ block: 'center', behavior: 'instant' });
-        }
-      }, { once: true });
-    });
-    previews.append(button);
-    return update;
-  });
-
-  function switchView(compact) {
-    if (compact) items.forEach(update => update());
-    section.classList.toggle('is-grid', compact);
-    single.setAttribute('aria-pressed', !compact);
-    grid.setAttribute('aria-pressed', compact);
-  }
-  single.addEventListener('click', () => switchView(false));
-  grid.addEventListener('click', () => switchView(true));
-  dialog.querySelector('.back-to-grid').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target.closest('a[href="#contact"]')) dialog.close('contact');
-    if (event.target === dialog) dialog.close();
-  }, true);
-  window.addEventListener('hashchange', () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target && list.contains(target) && section.classList.contains('is-grid')) {
-      switchView(false);
-      target.scrollIntoView({ block: 'center' });
-    }
-  });
-  controls.hidden = false;
-}
-enableCatalogViews();
