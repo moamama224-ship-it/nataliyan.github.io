@@ -75,6 +75,8 @@ document.querySelectorAll('.work-options').forEach(group => {
   const title = info.querySelector('h3');
   const description = title.nextElementSibling;
   const mood = info.querySelector('.mood');
+  const price = group.querySelector('[data-price]') && info.querySelector('.price');
+  const defaultPrice = price?.textContent;
   const initial = { title: title.textContent, description: description.textContent, mood: mood.textContent };
 
   // Invisible copies share the same grid cells and reflow with the active text.
@@ -98,6 +100,7 @@ document.querySelectorAll('.work-options').forEach(group => {
     title.textContent = data.title || initial.title;
     description.textContent = data.description || initial.description;
     mood.textContent = data.mood || initial.mood;
+    if (price) price.textContent = data.price || defaultPrice;
     const gallery = original.cloneNode(true);
     const img = gallery.querySelector('img');
     img.src = data.images.split(',')[0];
