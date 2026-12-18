@@ -151,6 +151,7 @@ h2 {
   padding: 16px;
 }
 /* Match the lightest backdrop tones to the white gallery canvas. */
+#gallery-16 img[src$=".png"],
 .winter-work .work-image img { filter: url(#catalog-white); }
 .work-image.slider img {
   padding: 12px 12px 62px;
@@ -365,3 +366,13 @@ footer {
   .contacts { grid-template-columns: 1fr; }
   .contact-box { padding: 32px 24px; }
 }
+
+#gallery-16 img { padding-bottom: 84px; }
+#gallery-16 .visualization-note {
+  display: none;
+  position: absolute;
+  bottom: 52px;
+  color: var(--brown);
+  font-size: 13px;
+}
+#gallery-16 img[src$="-visualization.png"] + .visualization-note { display: block; }
