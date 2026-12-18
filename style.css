@@ -219,7 +219,7 @@ h2 {
 .pumpkin-options button[aria-pressed="true"] { background: var(--brown-soft); color: white; }
 .pumpkin-options button:focus-visible { outline: 2px solid var(--brown-dark); }
 .pumpkin-options + .button { width: min(100%, 228px); }
-#pumpkin-orange .slider-dot { display: block; }
+.work-image.slider .slider-dot { display: block; }
 .slider-dot.active { background: var(--brown-dark, #3d281e); transform: scale(1.2); }
 @media (max-width: 640px) {
   .slider-arrow { width: 36px; height: 36px; font-size: 14px; }
