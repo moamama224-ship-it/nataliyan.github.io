@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=white-edge">
+  <link rel="stylesheet" href="style.css?v=rooms">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -31,6 +31,7 @@
     </div>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#works">Мои работы</a>
+      <a href="interior.html">В интерьере</a>
       <a href="#about">Обо мне</a>
       <a href="#contact">Связаться со мной</a>
     </nav>
@@ -111,7 +112,7 @@
             <p id="caviar-size" style="margin: 0">Чёрная икорница чуть больше белой.</p>
             <div class="work-options color-options" role="group" aria-label="Цвет икорницы" aria-describedby="caviar-size">
               <button type="button" class="swatch-white" aria-label="Белая икорница «Ракушка»" title="Белая икорница «Ракушка»" aria-pressed="true" aria-controls="gallery-04" data-images="images/caviar-bowl.png"></button>
-              <button type="button" class="swatch-black" aria-label="Чёрная икорница «Чёрная жемчужина»" title="Чёрная икорница «Чёрная жемчужина»" aria-pressed="false" aria-controls="gallery-04" data-price="Цена: 2 000 ₽" data-images="images/midnight-pearl-01.jpg,images/midnight-pearl-02.jpg,images/night-scallop-01.jpg,images/midnight-pearl-03.jpg,images/night-scallop-02.jpg"
+              <button type="button" class="swatch-black" aria-label="Чёрная икорница «Чёрная жемчужина»" title="Чёрная икорница «Чёрная жемчужина»" aria-pressed="false" aria-controls="gallery-04" data-variant="pearl" data-price="Цена: 2 000 ₽" data-images="images/midnight-pearl-01.jpg,images/midnight-pearl-02.jpg,images/night-scallop-01.jpg"
                       data-title="Икорница «Чёрная жемчужина»" data-description="Тёмная раковина с волнистой золотистой каймой покоится на изящной опоре. Снаружи по ней веером расходятся рельефные бороздки, а внутри на графитовом фоне переливаются светлые разводы. У маленькой золотистой ложечки тонкая фигурная ручка." data-mood="При свете свечей на краях ракушки играют тёплые блики, а красная икра особенно ярко смотрится в тёмной чаше."></button>
             </div>
             <a class="button" href="#contact">Связаться со мной</a>
@@ -246,8 +247,8 @@
           </div>
         </article>
 
-        <article class="work-card">
-          <div class="work-image slider" data-images="images/white/shark.png,images/shark-room-warm.jpg,images/shark-room-light.jpg">
+        <article class="work-card" id="work-13">
+          <div class="work-image">
             <img loading="lazy" decoding="async" src="images/white/shark.png" alt="Декоративная фигура акулы из картона" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
@@ -287,7 +288,7 @@
             <p class="mood">Тёплый молочный оттенок красиво сочетается с небелёной скатертью и светлой посудой.</p>
             <div class="work-options" role="group" aria-label="Варианты изделия">
               <button type="button" aria-pressed="true" aria-controls="gallery-15" data-images="images/linen-napkins-01.jpg,images/linen-napkins-02.jpg" data-title="Салфетница «Светлый лён»" data-description="Светлая квадратная салфетница с зернистыми бортиками и выемкой спереди. Салфетки лежат ровной стопкой, а сверху их придерживает прямоугольная подвеска на шнурке." data-mood="Тёплый молочный оттенок красиво сочетается с небелёной скатертью и светлой посудой.">Светлый лён</button>
-              <button type="button" aria-pressed="false" aria-controls="gallery-15" data-images="images/turtle-napkins-01.jpg,images/turtle-napkins-02.jpg,images/turtle-napkins-03.jpg,images/turtle-napkins-04.jpg" data-title="Салфетница «Черепашка»" data-description="В центре белой стопки устроилась маленькая рельефная черепашка. Круглый медальон соединён шнурком с задним бортиком, а за края салфеток удобно взяться через выемку спереди." data-mood="Спокойный серо-бежевый ободок подчёркивает белизну салфеток и оставляет место для ярких деталей сервировки.">Черепашка</button>
+              <button type="button" aria-pressed="false" aria-controls="gallery-15" data-variant="turtle" data-images="images/turtle-napkins-01.jpg,images/turtle-napkins-02.jpg" data-title="Салфетница «Черепашка»" data-description="В центре белой стопки устроилась маленькая рельефная черепашка. Круглый медальон соединён шнурком с задним бортиком, а за края салфеток удобно взяться через выемку спереди." data-mood="Спокойный серо-бежевый ободок подчёркивает белизну салфеток и оставляет место для ярких деталей сервировки.">Черепашка</button>
               <button type="button" aria-pressed="false" aria-controls="gallery-15" data-images="images/whale-napkins-01.jpg,images/whale-napkins-02.jpg" data-title="Салфетница «Дельфин»" data-description="У этой салфетницы невысокие крапчатые стенки и плавный вырез по центру. На светлом круглом держателе виден силуэт дельфина с приподнятым хвостом." data-mood="Маленький морской сюжет можно продолжить в сервировке, подобрав салфетки в оттенках воды и зелени.">Дельфин</button>
             </div>
             <a class="button" href="#contact">Связаться со мной</a>
@@ -315,7 +316,7 @@
         </article>
 
         <article class="work-card" id="work-17">
-          <div id="gallery-17" class="work-image slider" data-images="images/white/earth-vessel-01.png,images/earth-vessel-02.jpg,images/earth-vessel-05.jpg,images/earth-vessel-03.jpg,images/white/earth-vessel-04.png,images/earth-vessel-06.jpg,images/earth-vessel-07.jpg">
+          <div id="gallery-17" class="work-image slider" data-images="images/white/earth-vessel-01.png,images/earth-vessel-02.jpg,images/earth-vessel-05.jpg,images/earth-vessel-03.jpg,images/white/earth-vessel-04.png">
             <img loading="lazy" decoding="async" src="images/white/earth-vessel-01.png" alt="Ваза «Тёплая земля»">
           </div>
           <div class="work-info">
@@ -329,7 +330,7 @@
         </article>
 
         <article class="work-card" id="work-18">
-          <div id="gallery-18" class="work-image slider" data-images="images/white/field-jug-01.png,images/white/field-jug-02.png,images/field-jug-03.jpg,images/field-jug-04.jpg">
+          <div id="gallery-18" class="work-image slider" data-images="images/white/field-jug-01.png,images/white/field-jug-02.png">
             <img loading="lazy" decoding="async" src="images/white/field-jug-01.png" alt="Ваза-кувшин «Полевой букет»">
           </div>
           <div class="work-info">
@@ -343,7 +344,7 @@
         </article>
 
         <article class="work-card" id="work-19">
-          <div id="gallery-19" class="work-image slider" data-images="images/forest-lantern-01.jpg,images/forest-lantern-02.jpg,images/forest-lantern-03.jpg,images/forest-lantern-04.jpg,images/forest-lantern-05.jpg">
+          <div id="gallery-19" class="work-image slider" data-images="images/forest-lantern-01.jpg,images/forest-lantern-02.jpg,images/forest-lantern-03.jpg,images/forest-lantern-04.jpg">
             <img loading="lazy" decoding="async" src="images/forest-lantern-01.jpg" alt="Светильник «Лесной фонарь»">
           </div>
           <div class="work-info">
@@ -357,7 +358,7 @@
         </article>
 
         <article class="work-card" id="work-20">
-          <div id="gallery-20" class="work-image slider" data-images="images/ember-light-01.jpg,images/ember-light-02.jpg,images/ember-light-03.jpg,images/ember-light-04.jpg,images/ember-light-05.jpg">
+          <div id="gallery-20" class="work-image slider" data-images="images/ember-light-01.jpg,images/ember-light-02.jpg,images/ember-light-03.jpg,images/ember-light-04.jpg">
             <img loading="lazy" decoding="async" src="images/ember-light-01.jpg" alt="Светильник «Тлеющий уголёк»">
           </div>
           <div class="work-info">
@@ -724,6 +725,6 @@
     <p>© 2026 Natelier · Авторские изделия ручной работы</p>
   </footer>
 
-  <script src="script.js?v=shell-prices"></script>
+  <script src="script.js?v=rooms"></script>
 </body>
 </html>

@@ -1,10 +1,3 @@
-document.querySelectorAll('.nav a, .button[href^="#"]').forEach(link => {
-  link.addEventListener('click', () => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
-  });
-});
-
 // ==== Слайдер картинок в карточках товара ====
 // Для всех товаров с несколькими фото используем этот слайдер с кликабельными
 // точками внизу и выделением текущего кадра. Для одного фото точки не нужны.
@@ -95,7 +88,7 @@ document.querySelectorAll('.work-options').forEach(group => {
     }
   }
 
-  buttons.forEach(button => button.addEventListener('click', () => {
+  function selectVariant(button, reveal) {
     const data = button.dataset;
     title.textContent = data.title || initial.title;
     description.textContent = data.description || initial.description;
@@ -107,13 +100,19 @@ document.querySelectorAll('.work-options').forEach(group => {
     if (data.title) img.alt = data.title;
     gallery.dataset.images = data.images;
     gallery.classList.toggle('slider', data.images.includes(','));
-    initSlider(gallery);
+    if (reveal) initSlider(gallery);
     buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
     document.getElementById(gallery.id).replaceWith(gallery);
-    if (gallery.getBoundingClientRect().bottom < gallery.offsetHeight / 2 + 70) {
+    if (reveal && gallery.getBoundingClientRect().bottom < gallery.offsetHeight / 2 + 70) {
       gallery.scrollIntoView({ block: 'center' });
     }
-  }));
+  }
+  buttons.forEach(button => button.addEventListener('click', () => selectVariant(button, true)));
+  if (location.hash === '#' + group.closest('article').id) {
+    const variant = new URLSearchParams(location.search).get('variant');
+    const chosen = Array.from(buttons).find(b => b.dataset.variant === variant);
+    if (chosen) selectVariant(chosen, false);
+  }
 });
 
 document.querySelectorAll('.work-image.slider').forEach(initSlider);
