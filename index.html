@@ -9,17 +9,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=about-natalia">
+  <link rel="stylesheet" href="style.css?v=white-edge">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <filter id="catalog-white" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues="0 0.03125 0.0625 0.09375 0.125 0.15625 0.1875 0.21875 0.25 0.28125 0.3125 0.34375 0.375 0.40625 0.4375 0.46875 0.5 0.53125 0.5625 0.59375 0.625 0.65625 0.6875 0.71875 0.75 0.78125 0.8125 0.84375 0.875 0.90625 0.9375 1 1"/>
-          <feFuncG type="table" tableValues="0 0.03125 0.0625 0.09375 0.125 0.15625 0.1875 0.21875 0.25 0.28125 0.3125 0.34375 0.375 0.40625 0.4375 0.46875 0.5 0.53125 0.5625 0.59375 0.625 0.65625 0.6875 0.71875 0.75 0.78125 0.8125 0.84375 0.875 0.90625 0.9375 1 1"/>
-          <feFuncB type="table" tableValues="0 0.03125 0.0625 0.09375 0.125 0.15625 0.1875 0.21875 0.25 0.28125 0.3125 0.34375 0.375 0.40625 0.4375 0.46875 0.5 0.53125 0.5625 0.59375 0.625 0.65625 0.6875 0.71875 0.75 0.78125 0.8125 0.84375 0.875 0.90625 0.9375 1 1"/>
-        </feComponentTransfer>
+      <!-- Match only flat near-white areas. Keep texture, hard edges and shadows. -->
+      <filter id="paper-edge" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feFlood flood-color="white" result="white"/>
+        <feComposite in="SourceGraphic" in2="white" operator="over" result="photo"/>
+        <feColorMatrix in="photo" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  34 34 34 0 -100.2" result="nearWhite"/>
+        <feMorphology in="nearWhite" operator="erode" radius="1" result="flatWhite"/>
+        <feComposite in="flatWhite" in2="photo" operator="over"/>
       </filter>
     </defs>
   </svg>
@@ -120,7 +121,7 @@
 
         <article class="work-card">
           <div class="work-image">
-            <img src="images/incense-stand.png" alt="Подставка для аромапалочек в виде ракушки" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
+            <img loading="lazy" decoding="async" src="images/white/incense-stand.png" alt="Подставка для аромапалочек в виде ракушки" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
           <div class="work-info">
@@ -135,7 +136,7 @@
 
         <article class="work-card">
           <div class="work-image">
-            <img src="images/moon.png" alt="Панно Луна, светящееся в темноте" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
+            <img loading="lazy" decoding="async" src="images/white/moon.png" alt="Панно Луна, светящееся в темноте" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
           <div class="work-info">
@@ -149,8 +150,8 @@
         </article>
 
         <article class="work-card">
-          <div class="work-image slider" data-images="images/pencil-holder.png,images/pencil-holder-2.jpg">
-            <img src="images/pencil-holder.png" alt="Подставка для карандашей в виде маленького городка" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
+          <div class="work-image slider" data-images="images/white/pencil-holder.png,images/white/pencil-holder-2.png">
+            <img loading="lazy" decoding="async" src="images/white/pencil-holder.png" alt="Подставка для карандашей в виде маленького городка" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
           <div class="work-info">
@@ -164,8 +165,8 @@
         </article>
 
         <article class="work-card">
-          <div class="work-image slider" data-images="images/toothpick-holder.png,images/toothpick-holder-2.jpg">
-            <img src="images/toothpick-holder.png" alt="Подставка для зубочисток в виде маленького городка" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
+          <div class="work-image slider" data-images="images/white/toothpick-holder.png,images/white/toothpick-holder-2.png">
+            <img loading="lazy" decoding="async" src="images/white/toothpick-holder.png" alt="Подставка для зубочисток в виде маленького городка" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
           <div class="work-info">
@@ -180,7 +181,7 @@
 
         <article class="work-card">
           <div class="work-image">
-            <img src="images/lamp-2.png" alt="Светильник на каменном основании" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
+            <img loading="lazy" decoding="async" src="images/white/lamp-2.png" alt="Светильник на каменном основании" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
           <div class="work-info">
@@ -195,7 +196,7 @@
 
         <article class="work-card">
           <div id="pumpkin-orange" class="work-image">
-            <img src="images/pumpkin-orange.png" alt="Декоративная тыква «Осеннее золото»" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
+            <img loading="lazy" decoding="async" src="images/white/pumpkin-orange.png" alt="Декоративная тыква «Осеннее золото»" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
           <div class="work-info">
@@ -204,7 +205,7 @@
             <p>Декоративная тыква оранжевого цвета, украшенная нежными персиковыми сухоцветами, живыми цветами — яркий акцент для праздничного хэллоуинского или осеннего декора.</p>
             <p class="mood">Такая деталь мгновенно добавляет интерьеру тёплого осеннего настроения и уюта, напоминая о сборе урожая и первых прохладных вечерах.</p>
             <div class="work-options" role="group" aria-label="Вариант кашпо">
-              <button type="button" aria-pressed="true" aria-controls="pumpkin-orange" data-images="images/pumpkin-orange.png">Осеннее золото</button>
+              <button type="button" aria-pressed="true" aria-controls="pumpkin-orange" data-images="images/white/pumpkin-orange.png">Осеннее золото</button>
               <button type="button" aria-pressed="false" aria-controls="pumpkin-orange" data-images="images/pump3.jpg,images/pump1.jpg,images/pump2.jpg"
                       data-title="Тыква декоративная-кашпо из бетона «Солнце в тыкве»"
                       data-description="Кашпо из бетона в форме оранжевой тыквы с композицией из подсолнухов — яркий акцент для осеннего декора."
@@ -217,7 +218,7 @@
 
         <article class="work-card">
           <div class="work-image">
-            <img src="images/pumpkin-gray.png" alt="Декоративная тыква «Нежная пудра»" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
+            <img loading="lazy" decoding="async" src="images/white/pumpkin-gray.png" alt="Декоративная тыква «Нежная пудра»" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
           <div class="work-info">
@@ -231,8 +232,8 @@
         </article>
 
         <article class="work-card">
-          <div class="work-image slider" data-images="images/bigkit.jpg,images/whale-eye-detail.jpg">
-            <img src="images/bigkit.jpg" alt="Декоративная фигура кита из картона" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
+          <div class="work-image slider" data-images="images/white/bigkit.png,images/whale-eye-detail.jpg">
+            <img loading="lazy" decoding="async" src="images/white/bigkit.png" alt="Декоративная фигура кита из картона" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
           <div class="work-info">
@@ -246,8 +247,8 @@
         </article>
 
         <article class="work-card">
-          <div class="work-image slider" data-images="images/shark.jpg,images/shark-room-warm.jpg,images/shark-room-light.jpg">
-            <img src="images/shark.jpg" alt="Декоративная фигура акулы из картона" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
+          <div class="work-image slider" data-images="images/white/shark.png,images/shark-room-warm.jpg,images/shark-room-light.jpg">
+            <img loading="lazy" decoding="async" src="images/white/shark.png" alt="Декоративная фигура акулы из картона" onerror="this.parentElement.classList.add('placeholder'); this.style.display='none';">
             <span>Фото работы</span>
           </div>
           <div class="work-info">
@@ -306,7 +307,7 @@
             <p class="mood">На светлой ракушке золотистые детали мягко мерцают, на тёмной особенно ярко выделяются.</p>
             <div class="work-options color-options" role="group" aria-label="Цвет ракушки">
               <button type="button" class="swatch-white" aria-label="Белая ракушка" title="Белая ракушка" aria-pressed="true" aria-controls="gallery-16" data-images="images/gift-shell-white.png,images/gift-shell-white-visualization.png"></button>
-              <button type="button" class="swatch-black" aria-label="Чёрная ракушка" title="Чёрная ракушка" aria-pressed="false" aria-controls="gallery-16" data-images="images/gift-shell-black-box.png,images/gold-shell-box-01.jpg,images/gold-shell-box-02.jpg,images/ivory-shell-box-01.jpg,images/ivory-shell-box-02.jpg,images/ivory-shell-box-03.jpg"></button>
+              <button type="button" class="swatch-black" aria-label="Чёрная ракушка" title="Чёрная ракушка" aria-pressed="false" aria-controls="gallery-16" data-images="images/gift-shell-black-box.png,images/white/gold-shell-box-01.png,images/white/gold-shell-box-02.png,images/ivory-shell-box-01.jpg,images/ivory-shell-box-02.jpg,images/white/ivory-shell-box-03.png"></button>
             </div>
             <a class="button" href="#contact">Связаться со мной</a>
             <p class="price">Цена: уточняется</p>
@@ -314,8 +315,8 @@
         </article>
 
         <article class="work-card" id="work-17">
-          <div id="gallery-17" class="work-image slider" data-images="images/earth-vessel-01.jpg,images/earth-vessel-02.jpg,images/earth-vessel-05.jpg,images/earth-vessel-03.jpg,images/earth-vessel-04.jpg,images/earth-vessel-06.jpg,images/earth-vessel-07.jpg">
-            <img loading="lazy" decoding="async" src="images/earth-vessel-01.jpg" alt="Ваза «Тёплая земля»">
+          <div id="gallery-17" class="work-image slider" data-images="images/white/earth-vessel-01.png,images/earth-vessel-02.jpg,images/earth-vessel-05.jpg,images/earth-vessel-03.jpg,images/white/earth-vessel-04.png,images/earth-vessel-06.jpg,images/earth-vessel-07.jpg">
+            <img loading="lazy" decoding="async" src="images/white/earth-vessel-01.png" alt="Ваза «Тёплая земля»">
           </div>
           <div class="work-info">
             <p class="work-number">17</p>
@@ -328,8 +329,8 @@
         </article>
 
         <article class="work-card" id="work-18">
-          <div id="gallery-18" class="work-image slider" data-images="images/field-jug-01.jpg,images/field-jug-02.jpg,images/field-jug-03.jpg,images/field-jug-04.jpg">
-            <img loading="lazy" decoding="async" src="images/field-jug-01.jpg" alt="Ваза-кувшин «Полевой букет»">
+          <div id="gallery-18" class="work-image slider" data-images="images/white/field-jug-01.png,images/white/field-jug-02.png,images/field-jug-03.jpg,images/field-jug-04.jpg">
+            <img loading="lazy" decoding="async" src="images/white/field-jug-01.png" alt="Ваза-кувшин «Полевой букет»">
           </div>
           <div class="work-info">
             <p class="work-number">18</p>
@@ -398,8 +399,8 @@
         </article>
 
         <article class="work-card" id="work-23">
-          <div id="gallery-23" class="work-image slider" data-images="images/santa-wreath-01.jpg,images/santa-wreath-02.jpg">
-            <img loading="lazy" decoding="async" src="images/santa-wreath-01.jpg" alt="Венок «Дед Мороз в окошке»">
+          <div id="gallery-23" class="work-image slider" data-images="images/white/santa-wreath-01.png,images/santa-wreath-02.jpg">
+            <img loading="lazy" decoding="async" src="images/white/santa-wreath-01.png" alt="Венок «Дед Мороз в окошке»">
           </div>
           <div class="work-info">
             <p class="work-number">23</p>
@@ -412,8 +413,8 @@
         </article>
 
         <article class="work-card" id="work-24">
-          <div id="gallery-24" class="work-image slider" data-images="images/santa-bouquet-01.jpg,images/santa-bouquet-02.jpg,images/santa-bouquet-03.jpg">
-            <img loading="lazy" decoding="async" src="images/santa-bouquet-01.jpg" alt="Новогодняя композиция «Зимний гость»">
+          <div id="gallery-24" class="work-image slider" data-images="images/white/santa-bouquet-01.png,images/white/santa-bouquet-02.png,images/white/santa-bouquet-03.png">
+            <img loading="lazy" decoding="async" src="images/white/santa-bouquet-01.png" alt="Новогодняя композиция «Зимний гость»">
           </div>
           <div class="work-info">
             <p class="work-number">24</p>
@@ -426,8 +427,8 @@
         </article>
 
         <article class="work-card" id="work-25">
-          <div id="gallery-25" class="work-image slider" data-images="images/three-bowls-01.jpg,images/three-bowls-02.jpg,images/three-bowls-03.jpg">
-            <img loading="lazy" decoding="async" src="images/three-bowls-01.jpg" alt="Миски для собак на подставке «Дружная стая»">
+          <div id="gallery-25" class="work-image slider" data-images="images/white/three-bowls-01.png,images/white/three-bowls-02.png,images/white/three-bowls-03.png">
+            <img loading="lazy" decoding="async" src="images/white/three-bowls-01.png" alt="Миски для собак на подставке «Дружная стая»">
           </div>
           <div class="work-info">
             <p class="work-number">25</p>
@@ -441,7 +442,7 @@
 
         <article class="work-card" id="work-26">
           <div id="gallery-26" class="work-image">
-            <img loading="lazy" decoding="async" src="images/berry-tree-01.jpg" alt="Декоративная ёлочка «Клюква в снегу»">
+            <img loading="lazy" decoding="async" src="images/white/berry-tree-01.png" alt="Декоративная ёлочка «Клюква в снегу»">
           </div>
           <div class="work-info">
             <p class="work-number">26</p>
@@ -455,7 +456,7 @@
 
         <article class="work-card" id="work-27">
           <div id="gallery-27" class="work-image">
-            <img loading="lazy" decoding="async" src="images/shell-mandarin-01.jpg" alt="Декоративная композиция «Мандариновый берег»">
+            <img loading="lazy" decoding="async" src="images/white/shell-mandarin-01.png" alt="Декоративная композиция «Мандариновый берег»">
           </div>
           <div class="work-info">
             <p class="work-number">27</p>
@@ -469,7 +470,7 @@
 
         <article class="work-card" id="work-28">
           <div id="gallery-28" class="work-image">
-            <img loading="lazy" decoding="async" src="images/balloon-house-01.jpg" alt="Ключница «Дом на воздушных шарах»">
+            <img loading="lazy" decoding="async" src="images/white/balloon-house-01.png" alt="Ключница «Дом на воздушных шарах»">
           </div>
           <div class="work-info">
             <p class="work-number">28</p>

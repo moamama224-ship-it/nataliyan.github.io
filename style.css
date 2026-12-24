@@ -177,9 +177,10 @@ h2 {
   object-fit: contain;
   padding: 16px;
 }
-/* Match the lightest backdrop tones to the white gallery canvas. */
+/* Only the retouched studio photos use the near-white backdrop mask. */
+.work-image img[src^="images/white/"],
 #gallery-16 img[src$=".png"],
-.winter-work .work-image img { filter: url(#catalog-white); }
+.winter-work .work-image img { filter: url(#paper-edge); }
 .work-image.slider img {
   padding: 12px 12px 62px;
 }
